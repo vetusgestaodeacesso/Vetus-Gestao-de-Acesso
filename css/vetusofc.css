@@ -1,3 +1,7 @@
+@view-transition {
+  navigation: auto;
+}
+
     * {
     margin: 0;
     padding: 0;
@@ -85,7 +89,7 @@ body {
 /* GRADE DOS PLANOS — 3 PLANOS ACIMA E AVULSO ABAIXO */
 .planos-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: 25px;
     margin-bottom: 40px;
@@ -131,42 +135,13 @@ body {
     font-weight: 600;
 }
 
-.plano-card.avulso {
-    border: 2px dashed #0A2357;
-    background: #f8f9fa;
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(190px, 0.9fr) minmax(250px, 1.15fr) minmax(300px, 1.6fr) minmax(170px, 0.85fr);
-    align-items: center;
-    gap: 18px;
-}
-
-.plano-card:not(.avulso) .beneficios {
+.plano-card .beneficios {
     flex: 1;
-}
-
-.plano-card.avulso h3 {
-    margin-bottom: 0;
-}
-
-.plano-card.avulso .preco {
-    margin-bottom: 0;
-}
-
-.plano-card.avulso .beneficios {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
-    margin-bottom: 0;
-}
-
-.plano-card.avulso .beneficios li {
-    padding: 5px 0;
 }
 
 .plano-card h3 {
     font-size: 22px;
-    color: #0A2357;
+    color: #D4AF37;
     margin-bottom: 5px;
 }
 
@@ -185,6 +160,10 @@ body {
     font-size: 32px;
     font-weight: 700;
     color: #0A2357;
+}
+
+.valor-sob-consulta {
+    font-size: 27px;
 }
 
 .periodo {
@@ -223,8 +202,52 @@ body {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.plano-card:not(.avulso) .btn-escolher {
+.plano-card .btn-escolher {
     margin-top: auto;
+}
+
+.limites-plano {
+    margin: 8px 0 22px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fa;
+}
+
+.plano-personalizado {
+    cursor: default;
+}
+
+.limites-plano h4 {
+    margin: 0 0 7px;
+    color: #0A2357;
+    font-size: 15px;
+}
+
+.limites-plano ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.limites-plano li {
+    padding: 4px 0;
+    color: #444;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.btn-plano-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-plano-whatsapp:hover {
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
 }
 
 /* .btn-escolher:hover {
@@ -308,26 +331,6 @@ body {
     text-underline-offset: 3px;
 }
 
-/* Ajuste intermediário para manter o Serviço Avulso compacto */
-@media (max-width: 900px) {
-    .plano-card.avulso {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .plano-card.avulso h3 {
-        grid-column: 1;
-    }
-
-    .plano-card.avulso .preco {
-        grid-column: 2;
-    }
-
-    .plano-card.avulso .beneficios,
-    .plano-card.avulso .btn-escolher {
-        grid-column: 1 / -1;
-    }
-}
-
 /* RESPONSIVO — CELULAR */
 @media (max-width: 768px) {
     .planos-grid {
@@ -342,25 +345,6 @@ body {
         transform: translateY(-8px);
     }
 
-    .plano-card.avulso {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-    }
-
-    .plano-card.avulso h3,
-    .plano-card.avulso .preco,
-    .plano-card.avulso .beneficios,
-    .plano-card.avulso .btn-escolher {
-        grid-column: 1;
-    }
-
-    .plano-card.avulso h3 {
-        margin-bottom: 5px;
-    }
-
-    .plano-card.avulso .preco {
-        margin-bottom: 15px;
-    }
 }
 
 @media (max-width: 480px) {

@@ -215,6 +215,13 @@ a:hover {
   line-height: 1.45;
 }
 
+.secao .subsecao-titulo {
+  margin: 22px 0 8px;
+  color: var(--gold);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
 .secao p {
   margin: 0 0 12px;
   color: #d0d2da;
@@ -279,6 +286,138 @@ a:hover {
   color: var(--muted);
   font-size: 0.79rem;
   line-height: 1.4;
+}
+
+.faq-content h1 {
+  color: var(--gold);
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid var(--gold);
+  border-radius: 11px;
+  background: #fff;
+  color: #263247;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 16px 46px 16px 17px;
+  color: #80630c;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  color: #80630c;
+  content: "+";
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.faq-item[open] summary {
+  border-bottom: 1px solid #ece7d6;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid rgba(212, 175, 55, 0.6);
+  outline-offset: -3px;
+}
+
+.faq-answer {
+  padding: 14px 17px 16px;
+}
+
+.faq-answer p {
+  margin: 0;
+  color: #374151;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.faq-answer a {
+  color: #0a2357;
+  font-weight: 700;
+}
+
+.faq-contato {
+  margin-top: 26px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 13px;
+  background: #fff;
+  color: #263247;
+}
+
+.faq-contato h2 {
+  margin: 0 0 8px;
+  color: #80630c;
+  font-size: 1.15rem;
+}
+
+.faq-contato p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.faq-contato .acoes-info {
+  gap: 12px;
+}
+
+.btn-whatsapp-info {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 17px;
+  border: 1px solid #1da851;
+  border-radius: 8px;
+  background: #25d366;
+  color: #082b1b;
+  font-size: 0.92rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-whatsapp-info:hover {
+  transform: translateY(-1px);
+  background: #20bd5b;
+  color: #062516;
+}
+
+.btn-whatsapp-info:focus-visible,
+.faq-link-planos:focus-visible {
+  outline: 2px solid #80630c;
+  outline-offset: 3px;
+}
+
+.faq-link-planos {
+  font-size: 0.92rem;
+  font-weight: 650;
 }
 
 .destaque-info {

@@ -24,7 +24,7 @@
 
       <!-- PLANOS -->
       <div class="planos-grid">
-        <!-- Linha superior: Básico, Completo e Premium -->
+        <!-- Linha superior: Básico e Completo -->
         <div class="plano-card" data-plano="Pacote Básico|45.00">
           <h3>🛡️ Básico</h3>
           <p class="subtitulo-plano">Organizar o essencial</p>
@@ -69,7 +69,7 @@
           <button class="btn-escolher">Escolher este plano</button>
         </div>
 
-        <!-- Premium completa a linha superior -->
+        <!-- Linha inferior: Premium e Plano Acesso Temporário Autorizado -->
         <div class="plano-card" data-plano="Pacote Premium|130.00">
           <h3>👑 Premium</h3>
           <p class="subtitulo-plano">Segurança total + suporte</p>
@@ -92,19 +92,31 @@
           <button class="btn-escolher">Escolher este plano</button>
         </div>
 
-        <!-- Serviço Avulso ocupa a linha inferior -->
-        <div class="plano-card avulso" data-plano="Serviço Avulso|35.00">
-          <h3>⚙️ Serviço Avulso</h3>
+        <div class="plano-card plano-personalizado">
+          <h3>🔐 Plano Acesso Temporário Autorizado</h3>
+          <p class="subtitulo-plano">Atendimento acompanhado por você, ao vivo</p>
           <div class="preco">
-            <span class="valor">A partir de R$ 35,00</span>
+            <span class="valor valor-sob-consulta">Sob consulta</span>
           </div>
           <ul class="beneficios">
-            <li>✅ Consultoria pontual</li>
-            <li>✅ Resolução de problema específico</li>
-            <li>✅ Sem mensalidade</li>
-            <li>✅ Paga uma vez só</li>
+            <li>✅ Atendimento em vídeo: você acompanha todo o processo ao vivo</li>
+            <li>✅ Acesso temporário às suas contas, com sua autorização assinada</li>
+            <li>✅ Configuração de e-mail de recuperação, telefone e verificação em duas etapas</li>
+            <li>✅ Organização de todos os seus acessos na Ficha Digital</li>
+            <li>✅ Preenchimento completo da Ficha Digital e entrega em PDF protegido</li>
+            <li>✅ Encerramos o acesso à conta na sua frente ao terminar</li>
+            <li>✅ A Vétus não salva suas senhas em dispositivos nem as mantém após o atendimento</li>
           </ul>
-          <button class="btn-escolher">Solicitar Serviço</button>
+          <div class="limites-plano">
+            <h4>O que não fazemos</h4>
+            <ul>
+              <li>Não acessamos contas sem autorização assinada</li>
+              <li>Não lemos nem alteramos mensagens, arquivos ou outros conteúdos</li>
+              <li>Não guardamos senhas após o atendimento</li>
+              <li>Não mantemos acesso após o término do serviço</li>
+            </ul>
+          </div>
+          <a class="btn-escolher btn-plano-whatsapp" href="https://wa.me/5534998242733?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Plano%20Acesso%20Tempor%C3%A1rio%20Autorizado." target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a>
         </div>
       </div>
 
@@ -131,13 +143,13 @@
             </nav>
           </section>
         </div>
-        <nav class="vetus-footer-nav" aria-label="Links do site"><a href="index.html">Início</a><a href="planos.html">Planos</a><a href="informações/index.html">Informações</a><a href="informações/sobre.html">Sobre</a><a href="informações/contato.html">Contato</a><a href="informações/termos-de-uso.html">Termos de Uso</a><a href="informações/privacidade.html">Política de Privacidade</a><a href="informações/dmca.html">Direitos autorais</a></nav>
+        <nav class="vetus-footer-nav" aria-label="Links do site"><a href="index.html">Início</a><a href="planos.html">Planos</a><a href="informações/index.html">Informações</a><a href="informações/sobre.html">Sobre</a><a href="informações/contato.html">Contato</a><a href="informações/termos-de-uso.html">Termos de Uso</a><a href="informações/privacidade.html">Política de Privacidade</a><a href="informações/dicas-senha.html">Dicas de Senha Forte</a><a href="informações/dmca.html">Direitos autorais</a></nav>
         <div class="vetus-footer-signature" aria-label="Criador da Vétus"><span>Wender Messias</span><small>Criador da Vétus Gestão de Acesso</small></div>
       </div>
     </footer>
 
     <script>
-      document.querySelectorAll(".plano-card").forEach((card) => {
+      document.querySelectorAll(".plano-card[data-plano]").forEach((card) => {
         card.addEventListener("click", function () {
           const plano = this.getAttribute("data-plano");
           window.location.href = `pre-servico.html?plano=${encodeURIComponent(plano)}`;
