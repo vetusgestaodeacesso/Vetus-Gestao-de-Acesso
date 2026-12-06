@@ -88,22 +88,24 @@
             <option value="Pacote Premium|130.00">
               Pacote Premium — R$ 130,00/mês
             </option>
-            <option value="Serviço Avulso|35.00">
-              Serviço Avulso — R$ 35,00
-            </option>
           </select>
           <div id="pre-pacote-erro" class="erro"></div>
 
-          <!-- CAMPO QUE APARECE SÓ NO SERVIÇO AVULSO -->
-          <div id="campo-necessidade" class="oculto">
-            <label for="pre-necessidade">Qual serviço deseja contratar?</label>
-            <textarea
-              id="pre-necessidade"
-              placeholder="Descreva o serviço, por exemplo: Consultoria em segurança digital, Auditoria LGPD, Organização de senhas..."
-              rows="4"
-            ></textarea>
-            <div id="pre-necessidade-erro" class="erro"></div>
-          </div>
+          <label for="pre-forma-pagamento">Preferência de forma de pagamento</label>
+          <select id="pre-forma-pagamento" required>
+            <option value="">Selecione...</option>
+            <option value="pix">Pix</option>
+            <option value="deposito">Depósito em conta bancária</option>
+            <option value="boleto">Boleto</option>
+          </select>
+          <div id="pre-forma-pagamento-erro" class="erro"></div>
+
+          <details id="detalhes-forma-pagamento" class="bloco-detalhes oculto">
+            <summary id="resumo-forma-pagamento">💳 Informações sobre a forma de pagamento</summary>
+            <div class="conteudo-detalhes">
+              <p id="texto-forma-pagamento"></p>
+            </div>
+          </details>
         </div>
 
         <p id="aviso-ficha-digital" class="aviso-ficha-digital" hidden>
@@ -131,59 +133,17 @@
           </div>
         </details>
 
-        <details class="bloco-detalhes">
+        <details class="bloco-detalhes resumo-privacidade">
           <summary>🔒 Política de Privacidade</summary>
           <div class="conteudo-detalhes">
             <p>
-              <strong>Responsável pelo atendimento e tratamento dos dados:</strong>
-              Vétus Gestão de Acesso. Para falar sobre seus dados, use o
-              <a href="https://wa.me/5534998242733?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20meus%20dados%20pessoais."
-                 target="_blank" rel="noopener noreferrer">WhatsApp da Vétus</a>.
+              Usamos os dados do formulário para responder à sua proposta. Ao
+              abrir o WhatsApp, as informações são preparadas em uma mensagem;
+              a equipe Vétus só recebe a proposta se você tocar em “Enviar” no
+              WhatsApp.
             </p>
             <p>
-              <strong>Dados e finalidade:</strong> este formulário solicita
-              nome, CPF, WhatsApp, e-mail, pacote escolhido e, quando aplicável,
-              a descrição do serviço. Usamos essas informações para analisar e
-              responder ao pedido de proposta e, se houver contratação, para
-              formalizar e prestar o serviço e emitir os documentos
-              correspondentes.
-            </p>
-            <p>
-              <strong>Motivo do uso:</strong> analisamos a proposta porque você
-              pediu esse atendimento. Se houver contratação, usamos os dados
-              necessários para cumprir o contrato e as obrigações legais
-              aplicáveis.
-            </p>
-            <p>
-              <strong>Envio pelo WhatsApp:</strong> ao tocar em “Enviar
-              Proposta”, os dados preenchidos, inclusive o CPF, são colocados
-              no link usado para abrir a conversa e enviados ao WhatsApp para
-              preparar a mensagem. A equipe da Vétus só recebe a proposta se
-              você tocar em “Enviar” dentro do WhatsApp. O WhatsApp é um serviço
-              externo e trata informações conforme sua
-              <a href="https://www.whatsapp.com/legal/privacy-policy"
-                 target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
-            </p>
-            <p>
-              <strong>Armazenamento e prazo:</strong> esta página não envia os
-              campos para um servidor da Vétus nem os grava em um banco de dados
-              próprio. Depois que você envia a mensagem, ela fica na conversa
-              do WhatsApp. A Vétus manterá os dados recebidos pelo tempo
-              necessário para responder à proposta e, se houver contratação,
-              pelo período necessário para cumprir obrigações legais e
-              contratuais ou proteger seus direitos. A plataforma WhatsApp
-              também pode manter informações conforme suas políticas e
-              configurações.
-            </p>
-            <p>
-              <strong>Seus direitos:</strong> você pode pedir confirmação do
-              tratamento, acesso e correção dos dados, informações sobre seu uso
-              e compartilhamento e, quando aplicável, bloqueio ou exclusão.
-              Também pode revogar um consentimento quando o tratamento se
-              basear nele. Alguns dados podem precisar ser mantidos para cumprir
-              obrigações legais ou proteger direitos. Faça o pedido pelo
-              <a href="https://wa.me/5534998242733?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20solicita%C3%A7%C3%A3o%20sobre%20meus%20dados%20pessoais."
-                 target="_blank" rel="noopener noreferrer">WhatsApp da Vétus</a>.
+              <a href="informações/privacidade.html">Leia a Política de Privacidade completa</a>.
             </p>
           </div>
         </details>
@@ -207,7 +167,7 @@
         <nav class="pre-links" aria-label="Termos e privacidade">
           <span>Leia antes de enviar:</span>
           <a href="informações/termos-de-uso.html">Termos de Uso</a>
-          <a href="informações/privacidade.html">Privacidade</a>
+          <a href="informações/privacidade.html">Política de Privacidade</a>
         </nav>
       </div>
     </div>
@@ -237,7 +197,33 @@
             </nav>
           </section>
         </div>
-        <nav class="vetus-footer-nav" aria-label="Links do site"><a href="index.html">Início</a><a href="planos.html">Planos</a><a href="informações/index.html">Informações</a><a href="informações/sobre.html">Sobre</a><a href="informações/contato.html">Contato</a><a href="informações/termos-de-uso.html">Termos de Uso</a><a href="informações/privacidade.html">Política de Privacidade</a><a href="informações/dicas-senha.html">Dicas de Senha Forte</a><a href="informações/dmca.html">Direitos autorais</a></nav>
+        <nav class="vetus-footer-nav" aria-label="Links do site">
+  <div class="vetus-footer-nav__group">
+    <h2>Serviços</h2>
+    <ul>
+      <li><a href="planos.html">Planos</a></li>
+      <li><a href="informações/faq.html">FAQ</a></li>
+      <li><a href="informações/dicas-senha.html">Dicas de Senha Forte</a></li>
+    </ul>
+  </div>
+  <div class="vetus-footer-nav__group">
+    <h2>Institucional</h2>
+    <ul>
+      <li><a href="informações/sobre.html">Sobre</a></li>
+      <li><a href="informações/contato.html">Contato</a></li>
+      <li><a href="informações/termos-de-uso.html">Termos de Uso</a></li>
+      <li><a href="informações/privacidade.html">Política de Privacidade</a></li>
+      <li><a href="informações/dmca.html">Direitos Autorais</a></li>
+    </ul>
+  </div>
+  <div class="vetus-footer-nav__group">
+    <h2>Navegação</h2>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="informações/index.html">Informações</a></li>
+    </ul>
+  </div>
+</nav>
         <div class="vetus-footer-signature" aria-label="Criador da Vétus"><span>Wender Messias</span><small>Criador da Vétus Gestão de Acesso</small></div>
       </div>
     </footer>

@@ -33,13 +33,9 @@
             <span class="periodo">/mês</span>
           </div>
           <ul class="beneficios">
-            <li>✅ Recuperação de e-mail principal</li>
-            <li>✅ Organização de senhas principais</li>
-            <li>✅ Ficha Digital em PDF protegido</li>
-            <li class="indisponivel">❌ Redes sociais organizadas</li>
-            <li class="indisponivel">❌ Verificação em 2 etapas ativada</li>
-            <li class="indisponivel">❌ E-mails/telefones de recuperação</li>
-            <li class="indisponivel">❌ Orientação para cofre digital</li>
+            <li>✅ Ativação da verificação em duas etapas do e-mail principal, com possível troca de senha para uma senha mais robusta (sempre com o consentimento do cliente)</li>
+            <li>✅ Ativação da verificação em duas etapas de UM perfil de rede social, com possível troca de senha para uma senha mais robusta (sempre com o consentimento do cliente)</li>
+            <li>✅ Entrega da Ficha Digital protegida por senha</li>
             <li class="indisponivel">❌ Revisão de segurança completa</li>
             <li class="indisponivel">❌ 30 dias de suporte prioritário</li>
           </ul>
@@ -55,14 +51,12 @@
             <span class="periodo">/mês</span>
           </div>
           <ul class="beneficios">
-            <li>✅ Recuperação de e-mail principal</li>
             <li>✅ Organização de senhas principais</li>
-            <li>✅ Ficha Digital em PDF protegido</li>
+            <li>✅ Ficha Digital protegida por senha</li>
             <li>✅ Redes sociais organizadas</li>
-            <li>✅ Verificação em 2 etapas ativada</li>
-            <li>✅ E-mails/telefones de recuperação</li>
-            <li>✅ Orientação para cofre digital</li>
-            <li>✅ Auxílio para criação e configuração de um cofre digital seguro para guardar todas as suas senhas</li>
+            <li>✅ Verificação em duas etapas configurada</li>
+            <li>✅ E-mail e telefone de recuperação cadastrados</li>
+            <li>✅ Orientação para utilização de cofre digital</li>
             <li class="indisponivel">❌ Revisão de segurança completa</li>
             <li class="indisponivel">❌ 30 dias de suporte prioritário</li>
           </ul>
@@ -116,6 +110,7 @@
               <li>Não mantemos acesso após o término do serviço</li>
             </ul>
           </div>
+          <a class="link-termo-autorizacao" href="informações/termo-autorizacao.html">Visualizar o Termo de Autorização (leitura prévia)</a>
           <a class="btn-escolher btn-plano-whatsapp" href="https://wa.me/5534998242733?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Plano%20Acesso%20Tempor%C3%A1rio%20Autorizado." target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a>
         </div>
       </div>
@@ -143,14 +138,41 @@
             </nav>
           </section>
         </div>
-        <nav class="vetus-footer-nav" aria-label="Links do site"><a href="index.html">Início</a><a href="planos.html">Planos</a><a href="informações/index.html">Informações</a><a href="informações/sobre.html">Sobre</a><a href="informações/contato.html">Contato</a><a href="informações/termos-de-uso.html">Termos de Uso</a><a href="informações/privacidade.html">Política de Privacidade</a><a href="informações/dicas-senha.html">Dicas de Senha Forte</a><a href="informações/dmca.html">Direitos autorais</a></nav>
+        <nav class="vetus-footer-nav" aria-label="Links do site">
+  <div class="vetus-footer-nav__group">
+    <h2>Serviços</h2>
+    <ul>
+      <li><a href="planos.html">Planos</a></li>
+      <li><a href="informações/faq.html">FAQ</a></li>
+      <li><a href="informações/dicas-senha.html">Dicas de Senha Forte</a></li>
+    </ul>
+  </div>
+  <div class="vetus-footer-nav__group">
+    <h2>Institucional</h2>
+    <ul>
+      <li><a href="informações/sobre.html">Sobre</a></li>
+      <li><a href="informações/contato.html">Contato</a></li>
+      <li><a href="informações/termos-de-uso.html">Termos de Uso</a></li>
+      <li><a href="informações/privacidade.html">Política de Privacidade</a></li>
+      <li><a href="informações/dmca.html">Direitos Autorais</a></li>
+    </ul>
+  </div>
+  <div class="vetus-footer-nav__group">
+    <h2>Navegação</h2>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="informações/index.html">Informações</a></li>
+    </ul>
+  </div>
+</nav>
         <div class="vetus-footer-signature" aria-label="Criador da Vétus"><span>Wender Messias</span><small>Criador da Vétus Gestão de Acesso</small></div>
       </div>
     </footer>
 
     <script>
       document.querySelectorAll(".plano-card[data-plano]").forEach((card) => {
-        card.addEventListener("click", function () {
+        card.addEventListener("click", function (event) {
+          if (event.target.closest(".link-termo-autorizacao")) return;
           const plano = this.getAttribute("data-plano");
           window.location.href = `pre-servico.html?plano=${encodeURIComponent(plano)}`;
         });

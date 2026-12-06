@@ -25,11 +25,10 @@ function aplicarMascaraWhats(valor) {
 }
 
 // ------------------------------
-// MOSTRAR/ESCONDER CAMPO SERVIÇO AVULSO
+// AVISO DA FICHA DIGITAL PARA OS PACOTES COMPLETO E PREMIUM
 // ------------------------------
 function verificarPacote() {
   const valor = document.getElementById("pre-pacote").value;
-  const campo = document.getElementById("campo-necessidade");
   const avisoFichaDigital = document.getElementById("aviso-ficha-digital");
 
   if (avisoFichaDigital) {
@@ -37,13 +36,23 @@ function verificarPacote() {
       !valor.startsWith("Pacote Completo") &&
       !valor.startsWith("Pacote Premium");
   }
+}
 
-  if (valor.startsWith("Serviço Avulso")) {
-    campo.classList.remove("oculto");
-  } else {
-    campo.classList.add("oculto");
-    mostrarErro("pre-necessidade", "pre-necessidade-erro", "");
-  }
+const mensagensFormaPagamento = {
+  pix: "Essa é a minha preferência de pagamento. Os dados para o pagamento serão confirmados com você pelo WhatsApp após conversarmos e fecharmos o serviço! Você receberá a chave Pix para copiar e colar no momento certo. ESTA PÁGINA NÃO EFETUA O PAGAMENTO, NÃO É UMA COBRANÇA AUTOMÁTICA E NÃO CONFIRMA A CONTRATAÇÃO.",
+  deposito: "Essa é a minha preferência de pagamento. Os dados da conta bancária serão enviados para você no WhatsApp depois de alinharmos todos os detalhes do serviço! ESTA PÁGINA NÃO EFETUA O PAGAMENTO, NÃO É UMA COBRANÇA AUTOMÁTICA E NÃO CONFIRMA A CONTRATAÇÃO.",
+  boleto: "Essa é a minha preferência de pagamento. Vamos conversar pelo WhatsApp para verificar a possibilidade de emissão do boleto! ESTA PÁGINA NÃO EFETUA O PAGAMENTO, NÃO É UMA COBRANÇA AUTOMÁTICA E NÃO CONFIRMA A CONTRATAÇÃO.",
+};
+
+function atualizarFormaPagamento() {
+  const select = document.getElementById("pre-forma-pagamento");
+  const detalhes = document.getElementById("detalhes-forma-pagamento");
+  const texto = document.getElementById("texto-forma-pagamento");
+  const mensagem = mensagensFormaPagamento[select.value] || "";
+
+  texto.textContent = mensagem;
+  detalhes.classList.toggle("oculto", !mensagem);
+  detalhes.open = false;
 }
 
 // ------------------------------
@@ -129,6 +138,13 @@ document
   .getElementById("pre-pacote")
   .addEventListener("change", verificarPacote);
 
+document
+  .getElementById("pre-forma-pagamento")
+  .addEventListener("change", function () {
+    atualizarFormaPagamento();
+    mostrarErro("pre-forma-pagamento", "pre-forma-pagamento-erro", "");
+  });
+
 document.getElementById("pre-cpf").addEventListener("input", function () {
   this.value = aplicarMascaraCPF(this.value);
   if (!this.value) mostrarErro("pre-cpf", "pre-cpf-erro", "");
@@ -165,7 +181,9 @@ document
     const whats = document.getElementById("pre-whats").value;
     const email = document.getElementById("pre-email").value;
     const pacoteValor = document.getElementById("pre-pacote").value;
-    const necessidade = document.getElementById("pre-necessidade").value;
+    const selectFormaPagamento = document.getElementById("pre-forma-pagamento");
+    const formaPagamento = selectFormaPagamento.value;
+    const formaPagamentoTexto = selectFormaPagamento.selectedOptions[0]?.textContent.trim() || "";
     const concordo = document.getElementById("pre-concordo").checked;
 
     let valido = true;
@@ -203,15 +221,15 @@ document
       mostrarErro("pre-pacote", "pre-pacote-erro", "");
     }
 
-    if (pacoteValor.startsWith("Serviço Avulso") && !necessidade.trim()) {
+    if (!formaPagamento) {
       mostrarErro(
-        "pre-necessidade",
-        "pre-necessidade-erro",
-        "Descreva qual serviço avulso deseja contratar.",
+        "pre-forma-pagamento",
+        "pre-forma-pagamento-erro",
+        "Escolha uma preferência de forma de pagamento",
       );
       valido = false;
     } else {
-      mostrarErro("pre-necessidade", "pre-necessidade-erro", "");
+      mostrarErro("pre-forma-pagamento", "pre-forma-pagamento-erro", "");
     }
 
     if (!concordo) {
@@ -228,10 +246,6 @@ document
     const nomePacote = partes[0];
     const valorPacote =
       "R$ " + parseFloat(partes[1]).toFixed(2).replace(".", ",");
-    const necessidadeTexto = pacoteValor.startsWith("Serviço Avulso")
-      ? necessidade.trim()
-      : "Não se aplica";
-
     const mensagem =
       "PROPOSTA DE PRESTAÇÃO DE SERVIÇO\n" +
       "=================================\n\n" +
@@ -253,9 +267,10 @@ document
       "Valor: " +
       valorPacote +
       "\n\n" +
-      "NECESSIDADE:\n" +
-      necessidadeTexto +
-      "\n\n" +
+      "Preferência de forma de pagamento: " +
+      formaPagamentoTexto +
+      "\n" +
+      "Após efetuar o pagamento, por favor envie o comprovante para essa conversa!\n\n" +
       "Leitura do termo da proposta e da política de privacidade confirmada no formulário.\n\n" +
       "Aguardo retorno!";
 

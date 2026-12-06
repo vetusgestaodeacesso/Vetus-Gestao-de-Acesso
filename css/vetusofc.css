@@ -250,6 +250,26 @@ body {
     box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
 }
 
+.link-termo-autorizacao {
+    display: block;
+    margin: 0 0 18px;
+    color: #0A2357;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-underline-offset: 3px;
+}
+
+.link-termo-autorizacao:hover {
+    color: #b8860b;
+}
+
+.link-termo-autorizacao:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 3px;
+}
+
 /* .btn-escolher:hover {
     transform: scale(1.03);
     box-shadow: 0 5px 20px rgba(10, 35, 87, 0.4);
